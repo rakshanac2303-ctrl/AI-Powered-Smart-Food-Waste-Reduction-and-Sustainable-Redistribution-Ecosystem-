@@ -1,0 +1,82 @@
+{
+  "idli": {
+    "file": "/images/idli.jpg",
+    "source": "wiki:Idli",
+    "bytes": 344834
+  },
+  "dosa": {
+    "file": "/images/dosa.jpg",
+    "source": "wiki:Masala dosa",
+    "bytes": 332094
+  },
+  "sambar": {
+    "file": "/images/sambar.jpg",
+    "source": "wiki:Sambar (dish)",
+    "bytes": 215807
+  },
+  "chutney": {
+    "file": "/images/chutney.jpg",
+    "source": "wiki:Coconut chutney",
+    "bytes": 322371
+  },
+  "veg-meals": {
+    "file": "/images/veg-meals.jpg",
+    "source": "wiki:Thali",
+    "bytes": 422436
+  },
+  "biryani": {
+    "file": "/images/biryani.jpg",
+    "source": "wiki:Biryani",
+    "bytes": 433666
+  },
+  "chapati": {
+    "file": "/images/chapati.jpg",
+    "source": "wiki:Chapati",
+    "bytes": 161372
+  },
+  "parotta": {
+    "file": "/images/parotta.jpg",
+    "source": "wiki:South Indian parotta",
+    "bytes": 264258
+  },
+  "veg-curry": {
+    "file": "/images/veg-curry.jpg",
+    "source": "wiki:Curry",
+    "bytes": 311126
+  },
+  "pongal": {
+    "file": "/images/pongal.jpg",
+    "source": "wiki:Pongal (dish)",
+    "bytes": 304221
+  },
+  "poori": {
+    "file": "/images/poori.jpg",
+    "source": "wiki:Puri (food)",
+    "bytes": 320948
+  },
+  "curd-rice": {
+    "file": "/images/curd-rice.jpg",
+    "source": "wiki:Curd rice",
+    "bytes": 200854
+  },
+  "lemon-rice": {
+    "file": "/images/lemon-rice.jpg",
+    "source": "wiki:Chitranna",
+    "bytes": 214360
+  },
+  "apples": {
+    "file": "/images/apples.jpg",
+    "source": "wiki:Apple",
+    "bytes": 86637
+  },
+  "bananas": {
+    "file": "/images/bananas.jpg",
+    "source": "wiki:Banana",
+    "bytes": 60155
+  },
+  "oranges": {
+    "file": "/images/oranges.jpg",
+    "source": "wiki:Orange (fruit)",
+    "bytes": 180691
+  }
+}
