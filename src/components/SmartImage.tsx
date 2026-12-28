@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { UtensilsCrossed } from 'lucide-react';
+import { assetUrl } from '../data/images';
 
 interface SmartImageProps {
   src: string;
@@ -13,8 +14,8 @@ interface SmartImageProps {
 }
 
 const FALLBACK_POOL = [
-  '/images/hero-food.jpg',
-  '/images/veg-meals.jpg',
+  assetUrl('images/hero-food.jpg'),
+  assetUrl('images/veg-meals.jpg'),
 ];
 
 export const SmartImage: React.FC<SmartImageProps> = ({
@@ -27,19 +28,21 @@ export const SmartImage: React.FC<SmartImageProps> = ({
   objectPosition = 'object-center',
   eager = false,
 }) => {
-  const [currentSrc, setCurrentSrc] = useState(src);
+  const resolvedSrc = assetUrl(src);
+  const resolvedFallback = fallbackSrc ? assetUrl(fallbackSrc) : undefined;
+  const [currentSrc, setCurrentSrc] = useState(resolvedSrc);
   const [loaded, setLoaded] = useState(false);
   const [errorStage, setErrorStage] = useState(0);
 
   useEffect(() => {
-    setCurrentSrc(src);
+    setCurrentSrc(resolvedSrc);
     setLoaded(false);
     setErrorStage(0);
-  }, [src]);
+  }, [resolvedSrc]);
 
   const handleError = () => {
-    if (errorStage === 0 && fallbackSrc && fallbackSrc !== currentSrc) {
-      setCurrentSrc(fallbackSrc);
+    if (errorStage === 0 && resolvedFallback && resolvedFallback !== currentSrc) {
+      setCurrentSrc(resolvedFallback);
       setErrorStage(1);
     } else if (errorStage < 2) {
       setCurrentSrc(FALLBACK_POOL[0]);

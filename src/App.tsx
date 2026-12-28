@@ -29,7 +29,7 @@ function ScrollToTop() {
 export default function App() {
   return (
     <AppProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <ScrollToTop />
         <Routes>
           {/* Full-bleed stunning Landing Page (1/13) with quick entry into all 13 pages */}

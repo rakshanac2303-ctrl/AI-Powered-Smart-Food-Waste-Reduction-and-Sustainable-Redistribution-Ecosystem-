@@ -1,66 +1,77 @@
 // Verified high-resolution local food & sustainability photographs
 // Stored in /public/images/ for instant loading, zero broken links, and offline hackathon demos.
 
+const BASE_URL = import.meta.env.BASE_URL || '/';
+
+export function assetUrl(path: string): string {
+  if (!path) return path;
+  if (/^(https?:|data:|blob:)/i.test(path)) return path;
+  const normalizedBase = BASE_URL.endsWith('/') ? BASE_URL : `${BASE_URL}/`;
+  if (normalizedBase !== '/' && path.startsWith(normalizedBase)) return path;
+  const cleanPath = path.replace(/^\/+/, '');
+  return `${normalizedBase}${cleanPath}`;
+}
+
 export const IMG = {
   // Indian Food
-  idli: '/images/idli.jpg',
-  dosa: '/images/dosa.jpg',
-  sambar: '/images/sambar.jpg',
-  chutney: '/images/chutney.jpg',
-  vegMeals: '/images/veg-meals.jpg',
-  biryani: '/images/biryani.jpg',
-  chapati: '/images/chapati.jpg',
-  parotta: '/images/parotta.jpg',
-  vegCurry: '/images/veg-curry.jpg',
-  pongal: '/images/pongal.jpg',
-  poori: '/images/poori.jpg',
-  curdRice: '/images/curd-rice.jpg',
-  lemonRice: '/images/lemon-rice.jpg',
+  idli: assetUrl('images/idli.jpg'),
+  dosa: assetUrl('images/dosa.jpg'),
+  sambar: assetUrl('images/sambar.jpg'),
+  chutney: assetUrl('images/chutney.jpg'),
+  vegMeals: assetUrl('images/veg-meals.jpg'),
+  biryani: assetUrl('images/biryani.jpg'),
+  chapati: assetUrl('images/chapati.jpg'),
+  parotta: assetUrl('images/parotta.jpg'),
+  vegCurry: assetUrl('images/veg-curry.jpg'),
+  pongal: assetUrl('images/pongal.jpg'),
+  poori: assetUrl('images/poori.jpg'),
+  curdRice: assetUrl('images/curd-rice.jpg'),
+  lemonRice: assetUrl('images/lemon-rice.jpg'),
 
   // Fruits
-  apples: '/images/apples.jpg',
-  bananas: '/images/bananas.jpg',
-  oranges: '/images/oranges.jpg',
-  mangoes: '/images/mangoes.jpg',
-  grapes: '/images/grapes.jpg',
-  watermelons: '/images/watermelons.jpg',
-  papayas: '/images/papayas.jpg',
+  apples: assetUrl('images/apples.jpg'),
+  bananas: assetUrl('images/bananas.jpg'),
+  oranges: assetUrl('images/oranges.jpg'),
+  mangoes: assetUrl('images/mangoes.jpg'),
+  grapes: assetUrl('images/grapes.jpg'),
+  watermelons: assetUrl('images/watermelons.jpg'),
+  papayas: assetUrl('images/papayas.jpg'),
 
   // Vegetables
-  tomatoes: '/images/tomatoes.jpg',
-  potatoes: '/images/potatoes.jpg',
-  onions: '/images/onions.jpg',
-  carrots: '/images/carrots.jpg',
-  cabbage: '/images/cabbage.jpg',
-  spinach: '/images/spinach.jpg',
-  beans: '/images/beans.jpg',
+  tomatoes: assetUrl('images/tomatoes.jpg'),
+  potatoes: assetUrl('images/potatoes.jpg'),
+  onions: assetUrl('images/onions.jpg'),
+  carrots: assetUrl('images/carrots.jpg'),
+  cabbage: assetUrl('images/cabbage.jpg'),
+  spinach: assetUrl('images/spinach.jpg'),
+  beans: assetUrl('images/beans.jpg'),
 
   // Other Food
-  bread: '/images/bread.jpg',
-  cakes: '/images/cakes.jpg',
-  milk: '/images/milk.jpg',
-  dairy: '/images/dairy.jpg',
-  bakery: '/images/bakery.jpg',
-  packaged: '/images/packaged.jpg',
-  processed: '/images/processed.jpg',
-  rawIngredients: '/images/raw-ingredients.jpg',
+  bread: assetUrl('images/bread.jpg'),
+  cakes: assetUrl('images/cakes.jpg'),
+  milk: assetUrl('images/milk.jpg'),
+  dairy: assetUrl('images/dairy.jpg'),
+  bakery: assetUrl('images/bakery.jpg'),
+  packaged: assetUrl('images/packaged.jpg'),
+  processed: assetUrl('images/processed.jpg'),
+  rawIngredients: assetUrl('images/raw-ingredients.jpg'),
 
   // Scenes & Ecosystem
-  heroFood: '/images/hero-food.jpg',
-  communityKitchen: '/images/community-kitchen.jpg',
-  foodDonation: '/images/food-donation.jpg',
-  foodDistribution: '/images/food-distribution.jpg',
-  leftoverRice: '/images/leftover-rice.jpg',
-  vegetableWaste: '/images/vegetable-waste.jpg',
-  fruitSurplus: '/images/fruit-surplus.jpg',
-  preparedMeals: '/images/prepared-meals.jpg',
-  processingUnit: '/images/processing-unit.jpg',
-  compostByproduct: '/images/compost-byproduct.jpg',
-  volunteers: '/images/volunteers.jpg',
-  canteenHall: '/images/canteen-hall.jpg',
-  sustainableFarm: '/images/sustainable-farm.jpg',
-  deliveryVan: '/images/delivery-van.jpg',
-  ngoTeam: '/images/ngo-team.jpg',
+  heroFood: assetUrl('images/hero-food.jpg'),
+  communityKitchen: assetUrl('images/community-kitchen.jpg'),
+  foodDonation: assetUrl('images/food-donation.jpg'),
+  foodDistribution: assetUrl('images/food-distribution.jpg'),
+  leftoverRice: assetUrl('images/leftover-rice.jpg'),
+  vegetableWaste: assetUrl('images/vegetable-waste.jpg'),
+  fruitSurplus: assetUrl('images/fruit-surplus.jpg'),
+  preparedMeals: assetUrl('images/prepared-meals.jpg'),
+  processingUnit: assetUrl('images/processing-unit.jpg'),
+  compostByproduct: assetUrl('images/compost-byproduct.jpg'),
+  volunteers: assetUrl('images/volunteers.jpg'),
+  canteenHall: assetUrl('images/canteen-hall.jpg'),
+  sustainableFarm: assetUrl('images/sustainable-farm.jpg'),
+  deliveryVan: assetUrl('images/delivery-van.jpg'),
+  ngoTeam: assetUrl('images/ngo-team.jpg'),
 } as const;
 
 export const IMAGE_PRESETS: { label: string; category: string; url: string }[] = [
